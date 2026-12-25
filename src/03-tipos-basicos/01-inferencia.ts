@@ -1,1 +1,3 @@
-export const HERONAME = "Batman";
+export let HeroName = "Superman";
+
+HeroName = 10;

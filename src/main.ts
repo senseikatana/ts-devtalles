@@ -1,12 +1,14 @@
 import "./style.css";
-import { HERONAME } from "./03-tipos-basicos/01-inferencia.ts";
-import { LoggerService, useLogger } from "./core/logger.service.ts";
+import { HeroName } from "./03-tipos-basicos/01-inferencia.ts";
+import { Logger, LoggerService } from "./core/logger.service.ts";
+import { useRenderCourse } from "./render-course.ts";
 import { useThemeToggle } from "./theme.ts";
 
 LoggerService.getInstance().useSetContext("ts-devtalles");
 
 useThemeToggle();
+useRenderCourse();
 
-useLogger("🚀 Iniciando el curso de TypeScript en DevTalles");
-useLogger("📚 Sección 3 - Tipos Básicos");
-useLogger(`🦸 Hero name: ${HERONAME}`, { heroName: HERONAME });
+Logger("🚀 Iniciando el curso de TypeScript en DevTalles");
+Logger("📚 Sección 3 - Tipos Básicos");
+Logger({ heroName: HeroName }, `🦸 ${HeroName}`);

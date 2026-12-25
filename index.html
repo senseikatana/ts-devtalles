@@ -247,10 +247,12 @@
                       >
                         <span class="flex items-center gap-3">
                           <span
+                            id="lesson-link-number"
                             class="font-mono text-xs text-slate-400 dark:text-slate-500"
                             >01</span
                           >
                           <span
+                            id="lesson-link-title"
                             class="font-medium text-slate-700 dark:text-slate-200"
                             >Inferencia de tipos</span
                           >
@@ -261,7 +263,7 @@
                           <span
                             class="h-1.5 w-1.5 rounded-full bg-emerald-500"
                           ></span>
-                          En curso
+                          <span id="lesson-status">En curso</span>
                         </span>
                       </a>
                     </li>
@@ -284,13 +286,13 @@
                       <span
                         class="h-2.5 w-2.5 rounded-full bg-emerald-400/70"
                       ></span>
-                      <span class="ml-2 font-mono">01-inferencia.ts</span>
+                      <span id="lesson-filename" class="ml-2 font-mono"
+                        >01-inferencia.ts</span
+                      >
                     </div>
                     <pre
                       class="overflow-x-auto px-4 py-4 font-mono text-sm leading-6 text-slate-700 dark:text-slate-300"
-                    ><code><span class="text-sky-600 dark:text-sky-300">const</span> <span class="text-slate-900 dark:text-slate-100">heroName</span>: <span class="text-indigo-600 dark:text-indigo-300">string</span> = <span class="text-emerald-600 dark:text-emerald-300">'Batman'</span>
-
-<span class="text-slate-400 dark:text-slate-500">// TypeScript infiere y valida el tipo por ti</span></code></pre>
+                    ><code id="lesson-code"></code></pre>
                   </div>
                 </div>
               </details>

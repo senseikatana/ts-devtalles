@@ -55,6 +55,46 @@
     );
 }
 
+.tok-comment {
+  color: var(--color-slate-500);
+}
+
+.tok-string {
+  color: var(--color-emerald-600);
+}
+
+.tok-keyword {
+  color: var(--color-sky-600);
+}
+
+.tok-type {
+  color: var(--color-indigo-600);
+}
+
+.tok-number {
+  color: var(--color-amber-600);
+}
+
+.dark .tok-comment {
+  color: var(--color-slate-400);
+}
+
+.dark .tok-string {
+  color: var(--color-emerald-300);
+}
+
+.dark .tok-keyword {
+  color: var(--color-sky-300);
+}
+
+.dark .tok-type {
+  color: var(--color-indigo-300);
+}
+
+.dark .tok-number {
+  color: var(--color-amber-300);
+}
+
 @keyframes fade-up {
   from {
     opacity: 0;

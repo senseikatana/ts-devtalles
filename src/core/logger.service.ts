@@ -1,9 +1,8 @@
 /**
  * LoggerService - Singleton para logging
  * Aplica el patrón Singleton para garantizar una única instancia de logger.
- * La API replica la de `katanakit-js`.
  */
-export type LogLevel = "log" | "warn" | "error";
+export type ConsoleType = "log" | "info" | "warn" | "error" | "table" | "clear";
 
 export class LoggerService {
   private static instance: LoggerService | undefined;
@@ -34,64 +33,45 @@ export class LoggerService {
   }
 
   /**
-   * Logs a message with optional data and level.
-   * Maps directly onto the native `console` methods (`log`, `warn`, `error`).
+   * Registra `data` en consola con un `contenido` opcional y el método nativo
+   * indicado en `consoleType`.
    */
-  useLog(message: string, data?: unknown, level: LogLevel = "log"): void {
-    if (data !== undefined) {
-      console[level](this.useFormat(message), data);
+  useLog(
+    data: unknown,
+    contenido = "",
+    consoleType: ConsoleType = "log",
+  ): void {
+    if (consoleType === "clear") {
+      console.clear();
       return;
     }
 
-    console[level](this.useFormat(message));
-  }
+    if (consoleType === "table") {
+      if (contenido) {
+        console.log(this.useFormat(contenido));
+      }
+      console.table(data);
+      return;
+    }
 
-  /** Logs a message at the "warn" level. */
-  useLogWarn(message: string, data?: unknown): void {
-    this.useLog(message, data, "warn");
-  }
+    const message = this.useFormat(
+      contenido || (typeof data === "string" ? data : ""),
+    );
 
-  /** Logs a message at the "error" level. */
-  useLogError(message: string, data?: unknown): void {
-    this.useLog(message, data, "error");
-  }
+    if (contenido) {
+      console[consoleType](message, data);
+      return;
+    }
 
-  /** Clears the console. */
-  useClear(): void {
-    console.clear();
-  }
-
-  /** Displays tabular data in the console. */
-  useTable(data: unknown): void {
-    console.table(data);
+    console[consoleType](message);
   }
 }
 
-/** Wrapper para LoggerService - mantiene el mismo API que katanakit-js */
-export function useLogger(
-  message: string,
-  data?: unknown,
-  level: LogLevel = "log",
+/** Logger - envuelve LoggerService con la firma `Logger(data, contenido, consoleType)`. */
+export function Logger(
+  data: unknown,
+  contenido = "",
+  consoleType: ConsoleType = "log",
 ): void {
-  LoggerService.getInstance().useLog(message, data, level);
-}
-
-/** Wrapper para LoggerService */
-export function useLoggerWarn(message: string, data?: unknown): void {
-  LoggerService.getInstance().useLogWarn(message, data);
-}
-
-/** Wrapper para LoggerService */
-export function useLoggerError(message: string, data?: unknown): void {
-  LoggerService.getInstance().useLogError(message, data);
-}
-
-/** Wrapper para LoggerService */
-export function useLoggerClear(): void {
-  LoggerService.getInstance().useClear();
-}
-
-/** Wrapper para LoggerService */
-export function useLoggerTable(data: unknown): void {
-  LoggerService.getInstance().useTable(data);
+  LoggerService.getInstance().useLog(data, contenido, consoleType);
 }
