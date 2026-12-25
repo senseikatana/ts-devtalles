@@ -52,6 +52,8 @@ export function useRenderCourse(): void {
 
   const code = document.getElementById("lesson-code");
   if (code) {
+    // INVARIANTE de seguridad: useEscapeHtml DEBE ejecutarse antes de
+    // useHighlightTs. Nunca reordenar el pipeline, o se reintroduce XSS.
     code.innerHTML = useHighlightTs(lesson.source);
   }
 }

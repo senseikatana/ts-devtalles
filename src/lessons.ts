@@ -8,24 +8,43 @@ const DEFAULT_LESSONS: LessonTask[] = [
   { id: "primitivos", title: "Primitivos", done: false },
 ];
 
+/** Valida que un valor desconocido tenga la forma de `LessonTask`. */
+function isLessonTask(value: unknown): value is LessonTask {
+  if (typeof value !== "object" || value === null) {
+    return false;
+  }
+
+  const record = value as Record<string, unknown>;
+  return (
+    typeof record.id === "string" &&
+    typeof record.title === "string" &&
+    typeof record.done === "boolean"
+  );
+}
+
 function useLoadLessons(): LessonTask[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
-      const parsed = JSON.parse(raw) as LessonTask[];
+      const parsed: unknown = JSON.parse(raw);
       if (Array.isArray(parsed)) {
-        return parsed;
+        // Descarta entradas corruptas en vez de propagar datos mal formados.
+        return parsed.filter((item): item is LessonTask => isLessonTask(item));
       }
     }
   } catch {
-    // ignore
+    // ignore: JSON inválido o almacenamiento no disponible
   }
 
   return DEFAULT_LESSONS.map((lesson) => ({ ...lesson }));
 }
 
 function useSaveLessons(lessons: LessonTask[]): void {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(lessons));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(lessons));
+  } catch {
+    // ignore: almacenamiento no disponible (modo privado, cuota, etc.)
+  }
 }
 
 function useUpdateProgress(lessons: LessonTask[]): void {

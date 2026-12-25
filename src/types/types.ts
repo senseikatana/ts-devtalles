@@ -10,10 +10,7 @@ export type Primitivos = {
 
 export interface CourseLesson {
   id: string;
-  number: string;
-  title: string;
   filename: string;
-  status: "en-curso" | "completa" | "pendiente";
   source: string;
 }
 export interface LessonTask {
