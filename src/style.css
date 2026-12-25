@@ -4,10 +4,10 @@
 
 @theme {
   --font-sans:
-    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-mono:
-    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --font-display: "Orbitron", "JetBrains Mono", ui-monospace, monospace;
+    "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-display: "Space Mono", "IBM Plex Mono", ui-monospace, monospace;
 }
 
 @layer base {
