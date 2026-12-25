@@ -30,4 +30,3 @@ bun run test
 ## 📄 Licencia
 
 MIT © 2026 senseikatana - Sergio Jurado
-

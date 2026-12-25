@@ -1,10 +1,5 @@
 import { Logger } from "./core/logger.service.ts";
-
-export interface LessonTask {
-  id: string;
-  title: string;
-  done: boolean;
-}
+import type { LessonTask } from "./types/types.ts";
 
 const STORAGE_KEY = "ts-devtalles-lessons";
 
