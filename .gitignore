@@ -9,8 +9,10 @@ bun.lockb
 !.gitignore
 !.env.example
 !.prettierrc
+!.prettierignore
 !.eslintrc.json
 !.husky/
+!.vscode/
 
 # Compilaciones y logs
 dist/
@@ -35,7 +37,9 @@ bun-debug.log*
 coverage/
 
 # IDEs
-.vscode/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
 .idea/
 *.swp
 *.swo
