@@ -1,19 +1,150 @@
 <!doctype html>
-<html lang="en">
+<html lang="es" class="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ts-devtalles</title>
+    <meta
+      name="description"
+      content="Curso de TypeScript en DevTalles: tu completa guía y manual de mano."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <title>Curso de TypeScript · DevTalles</title>
   </head>
   <body
-    class="grid min-h-screen place-items-center bg-slate-950 text-slate-100"
+    class="relative min-h-screen overflow-hidden bg-[#060a13] font-sans text-slate-100 antialiased selection:bg-sky-400/30 selection:text-white"
   >
-    <div id="app" class="px-6 text-center">
-      <h1 class="text-4xl font-bold tracking-tight text-sky-400 sm:text-5xl">
-        Curso de Typescript en DevTalles
-      </h1>
+    <!-- Fondo decorativo -->
+    <div class="pointer-events-none absolute inset-0 -z-10">
+      <div
+        class="absolute inset-0 bg-[radial-gradient(ellipse_85%_60%_at_50%_-10%,rgba(56,189,248,0.18),transparent_60%)]"
+      ></div>
+      <div
+        class="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_85%_25%,rgba(99,102,241,0.14),transparent_65%)]"
+      ></div>
+      <div class="bg-grid absolute inset-0"></div>
+      <div
+        class="absolute left-1/2 top-1/2 h-[480px] w-[680px] max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky-500/10 blur-[120px]"
+      ></div>
     </div>
+
+    <main
+      class="mx-auto flex min-h-screen w-full max-w-5xl flex-col items-center justify-center px-6 py-16 text-center sm:py-24"
+    >
+      <span
+        class="animate-fade-up inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-sky-300 backdrop-blur sm:text-xs"
+      >
+        <span class="relative flex h-1.5 w-1.5">
+          <span
+            class="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-400 opacity-75"
+          ></span>
+          <span
+            class="relative inline-flex h-1.5 w-1.5 rounded-full bg-sky-400"
+          ></span>
+        </span>
+        Curso de TypeScript
+      </span>
+
+      <h1
+        class="animate-fade-up mt-7 max-w-4xl text-balance text-4xl font-semibold tracking-tight [animation-delay:80ms] sm:text-6xl lg:text-7xl"
+      >
+        <span
+          class="bg-gradient-to-b from-white via-sky-100 to-sky-400 bg-clip-text text-transparent"
+        >
+          Tu completa guía y manual
+        </span>
+        <span class="mt-2 block text-slate-400"
+          >de TypeScript en DevTalles</span
+        >
+      </h1>
+
+      <p
+        class="animate-fade-up mt-7 max-w-2xl text-pretty text-base leading-8 text-slate-400 [animation-delay:160ms] sm:text-lg"
+      >
+        Aprende TypeScript desde los fundamentos hasta patrones avanzados con
+        ejemplos claros, buenas prácticas y proyectos prácticos.
+      </p>
+
+      <div
+        class="animate-fade-up mt-10 grid w-full gap-4 text-left [animation-delay:240ms] sm:grid-cols-3"
+      >
+        <article
+          class="group rounded-2xl border border-white/10 bg-white/[0.03] p-5 backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-sky-400/30 hover:bg-white/[0.05]"
+        >
+          <div
+            class="mb-4 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-sky-400/20 bg-sky-400/10 font-mono text-sm font-semibold text-sky-300"
+          >
+            TS
+          </div>
+          <h2 class="text-sm font-semibold text-slate-100">Fundamentos</h2>
+          <p class="mt-1.5 text-sm leading-6 text-slate-400">
+            Tipos básicos, inferencia y configuración desde cero.
+          </p>
+        </article>
+
+        <article
+          class="group rounded-2xl border border-white/10 bg-white/[0.03] p-5 backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-sky-400/30 hover:bg-white/[0.05]"
+        >
+          <div
+            class="mb-4 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-indigo-400/20 bg-indigo-400/10 font-mono text-sm font-semibold text-indigo-300"
+          >
+            { }
+          </div>
+          <h2 class="text-sm font-semibold text-slate-100">Tipos avanzados</h2>
+          <p class="mt-1.5 text-sm leading-6 text-slate-400">
+            Interfaces, genéricos, utilidades y patrones robustos.
+          </p>
+        </article>
+
+        <article
+          class="group rounded-2xl border border-white/10 bg-white/[0.03] p-5 backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-sky-400/30 hover:bg-white/[0.05]"
+        >
+          <div
+            class="mb-4 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-emerald-400/20 bg-emerald-400/10 font-mono text-sm font-semibold text-emerald-300"
+          >
+            &gt;_
+          </div>
+          <h2 class="text-sm font-semibold text-slate-100">Práctica real</h2>
+          <p class="mt-1.5 text-sm leading-6 text-slate-400">
+            Ejercicios y ejemplos aplicados con Vite y Bun.
+          </p>
+        </article>
+      </div>
+
+      <div
+        class="animate-fade-up mt-10 w-full max-w-xl rounded-2xl border border-white/10 bg-slate-950/70 p-1 text-left shadow-2xl shadow-sky-950/40 backdrop-blur [animation-delay:320ms]"
+      >
+        <div
+          class="flex items-center gap-2 border-b border-white/5 px-4 py-2.5 text-xs text-slate-500"
+        >
+          <span class="h-2.5 w-2.5 rounded-full bg-rose-400/70"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-amber-400/70"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/70"></span>
+          <span class="ml-2 font-mono">01-inferencia.ts</span>
+        </div>
+        <pre
+          class="overflow-x-auto px-4 py-4 font-mono text-sm leading-6 text-slate-300"
+        ><code><span class="text-sky-300">const</span> <span class="text-slate-100">heroName</span>: <span class="text-indigo-300">string</span> = <span class="text-emerald-300">'Batman'</span>
+
+<span class="text-slate-500">// TypeScript infiere y valida el tipo por ti</span></code></pre>
+      </div>
+
+      <footer
+        class="animate-fade-up mt-10 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs text-slate-500 [animation-delay:400ms]"
+      >
+        <span>Curso de TypeScript</span>
+        <span class="text-slate-700">·</span>
+        <span>DevTalles</span>
+        <span class="text-slate-700">·</span>
+        <span class="font-mono">Vite + Bun + Tailwind CSS</span>
+      </footer>
+    </main>
+
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
