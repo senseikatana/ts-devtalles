@@ -19,6 +19,37 @@
   html.dark {
     color-scheme: dark;
   }
+
+  body {
+    background-color: #eef1f6;
+  }
+
+  html.dark body {
+    background-color: #05070d;
+  }
+
+  /* Scrollbar neón */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in oklab, var(--color-cyan-500) 35%, transparent);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in oklab, var(--color-fuchsia-500) 50%, transparent);
+    background-clip: padding-box;
+    border: 2px solid transparent;
+  }
 }
 
 /* ── Fondo: rejilla neón ─────────────────────────────────────────── */
@@ -26,18 +57,18 @@
   background-image:
     linear-gradient(
       to right,
-      color-mix(in oklab, var(--color-cyan-500) 10%, transparent) 1px,
+      color-mix(in oklab, var(--color-cyan-500) 9%, transparent) 1px,
       transparent 1px
     ),
     linear-gradient(
       to bottom,
-      color-mix(in oklab, var(--color-fuchsia-500) 8%, transparent) 1px,
+      color-mix(in oklab, var(--color-fuchsia-500) 7%, transparent) 1px,
       transparent 1px
     );
-  background-size: 48px 48px;
+  background-size: 44px 44px;
   mask-image: radial-gradient(
-    ellipse 80% 60% at 50% 40%,
-    black 28%,
+    ellipse 85% 65% at 50% 38%,
+    black 25%,
     transparent 100%
   );
 }
@@ -46,17 +77,17 @@
   background-image:
     linear-gradient(
       to right,
-      color-mix(in oklab, var(--color-cyan-400) 12%, transparent) 1px,
+      color-mix(in oklab, var(--color-cyan-400) 11%, transparent) 1px,
       transparent 1px
     ),
     linear-gradient(
       to bottom,
-      color-mix(in oklab, var(--color-fuchsia-400) 10%, transparent) 1px,
+      color-mix(in oklab, var(--color-fuchsia-400) 9%, transparent) 1px,
       transparent 1px
     );
 }
 
-/* ── Scanlines CRT (muy sutiles) ─────────────────────────────────── */
+/* ── Scanlines CRT (sutiles) ─────────────────────────────────────── */
 .scanlines {
   background-image: repeating-linear-gradient(
     0deg,
@@ -76,8 +107,135 @@
 /* ── Glow neón para títulos ──────────────────────────────────────── */
 .neon-text {
   text-shadow:
-    0 0 16px color-mix(in oklab, var(--color-fuchsia-400) 40%, transparent),
-    0 0 36px color-mix(in oklab, var(--color-cyan-400) 28%, transparent);
+    0 0 14px color-mix(in oklab, var(--color-fuchsia-500) 30%, transparent),
+    0 0 30px color-mix(in oklab, var(--color-cyan-500) 20%, transparent);
+}
+
+.dark .neon-text {
+  text-shadow:
+    0 0 18px color-mix(in oklab, var(--color-fuchsia-400) 45%, transparent),
+    0 0 40px color-mix(in oklab, var(--color-cyan-400) 30%, transparent);
+}
+
+/* ── Ventana de terminal (tarjeta) ───────────────────────────────── */
+.term {
+  position: relative;
+  border-radius: 0.75rem;
+  border: 1px solid color-mix(in oklab, var(--color-cyan-500) 22%, transparent);
+  background: color-mix(in oklab, var(--color-white) 82%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--color-cyan-500) 6%, transparent),
+    0 10px 40px -18px
+      color-mix(in oklab, var(--color-cyan-500) 35%, transparent);
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+}
+
+.dark .term {
+  border-color: color-mix(in oklab, var(--color-cyan-400) 18%, transparent);
+  background: color-mix(in oklab, var(--color-slate-900) 55%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--color-cyan-400) 5%, transparent),
+    0 12px 44px -18px
+      color-mix(in oklab, var(--color-cyan-400) 30%, transparent);
+}
+
+.term--fuchsia {
+  border-color: color-mix(in oklab, var(--color-fuchsia-500) 22%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--color-fuchsia-500) 6%, transparent),
+    0 10px 40px -18px
+      color-mix(in oklab, var(--color-fuchsia-500) 35%, transparent);
+}
+
+.dark .term--fuchsia {
+  border-color: color-mix(in oklab, var(--color-fuchsia-400) 18%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--color-fuchsia-400) 5%, transparent),
+    0 12px 44px -18px
+      color-mix(in oklab, var(--color-fuchsia-400) 30%, transparent);
+}
+
+.term--emerald {
+  border-color: color-mix(in oklab, var(--color-emerald-500) 22%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--color-emerald-500) 6%, transparent),
+    0 10px 40px -18px
+      color-mix(in oklab, var(--color-emerald-500) 35%, transparent);
+}
+
+.dark .term--emerald {
+  border-color: color-mix(in oklab, var(--color-emerald-400) 18%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--color-emerald-400) 5%, transparent),
+    0 12px 44px -18px
+      color-mix(in oklab, var(--color-emerald-400) 30%, transparent);
+}
+
+.term-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.875rem;
+  border-bottom: 1px solid
+    color-mix(in oklab, var(--color-cyan-500) 14%, transparent);
+  background: color-mix(in oklab, var(--color-cyan-500) 6%, transparent);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--color-slate-500);
+}
+
+.dark .term-bar {
+  border-bottom-color: color-mix(
+    in oklab,
+    var(--color-cyan-400) 12%,
+    transparent
+  );
+  background: color-mix(in oklab, var(--color-cyan-400) 5%, transparent);
+  color: var(--color-slate-400);
+}
+
+.term-bar--fuchsia {
+  border-bottom-color: color-mix(
+    in oklab,
+    var(--color-fuchsia-500) 14%,
+    transparent
+  );
+  background: color-mix(in oklab, var(--color-fuchsia-500) 6%, transparent);
+}
+
+.dark .term-bar--fuchsia {
+  border-bottom-color: color-mix(
+    in oklab,
+    var(--color-fuchsia-400) 12%,
+    transparent
+  );
+  background: color-mix(in oklab, var(--color-fuchsia-400) 5%, transparent);
+}
+
+.term-bar--emerald {
+  border-bottom-color: color-mix(
+    in oklab,
+    var(--color-emerald-500) 14%,
+    transparent
+  );
+  background: color-mix(in oklab, var(--color-emerald-500) 6%, transparent);
+}
+
+.dark .term-bar--emerald {
+  border-bottom-color: color-mix(
+    in oklab,
+    var(--color-emerald-400) 12%,
+    transparent
+  );
+  background: color-mix(in oklab, var(--color-emerald-400) 5%, transparent);
+}
+
+.term-dot {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 999px;
+  flex-shrink: 0;
 }
 
 /* ── Resaltado de sintaxis del código dinámico ───────────────────── */
@@ -122,14 +280,15 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  border: 1px solid color-mix(in oklab, var(--color-cyan-500) 22%, transparent);
-  background: color-mix(in oklab, var(--color-white) 75%, transparent);
-  border-radius: 0.75rem;
-  padding: 0.5rem 0.75rem;
+  border: 1px solid color-mix(in oklab, var(--color-cyan-500) 24%, transparent);
+  background: color-mix(in oklab, var(--color-white) 70%, transparent);
+  border-radius: 0.6rem;
+  padding: 0.5rem 0.625rem;
   transition:
     border-color 0.2s ease,
     box-shadow 0.2s ease,
-    background 0.2s ease;
+    background 0.2s ease,
+    transform 0.2s ease;
 }
 
 .dark .task-row {
@@ -138,19 +297,25 @@
 }
 
 .task-row:hover {
-  border-color: color-mix(in oklab, var(--color-cyan-400) 65%, transparent);
+  border-color: color-mix(in oklab, var(--color-cyan-400) 70%, transparent);
   box-shadow: 0 0 16px
     color-mix(in oklab, var(--color-cyan-400) 22%, transparent);
+  transform: translateX(2px);
 }
 
 .task-row.is-done {
-  border-color: color-mix(in oklab, var(--color-emerald-400) 55%, transparent);
+  border-color: color-mix(in oklab, var(--color-emerald-500) 55%, transparent);
   background: color-mix(in oklab, var(--color-emerald-400) 8%, transparent);
 }
 
 .dark .task-row.is-done {
   border-color: color-mix(in oklab, var(--color-emerald-400) 40%, transparent);
   background: color-mix(in oklab, var(--color-emerald-400) 10%, transparent);
+}
+
+.task-row.is-done:hover {
+  box-shadow: 0 0 14px
+    color-mix(in oklab, var(--color-emerald-400) 22%, transparent);
 }
 
 .task-check {
@@ -197,10 +362,10 @@
   flex-shrink: 0;
   border-radius: 0.5rem;
   border: 1px solid
-    color-mix(in oklab, var(--color-fuchsia-500) 35%, transparent);
-  background: color-mix(in oklab, var(--color-fuchsia-500) 12%, transparent);
+    color-mix(in oklab, var(--color-fuchsia-500) 40%, transparent);
+  background: color-mix(in oklab, var(--color-fuchsia-500) 14%, transparent);
   color: var(--color-fuchsia-700);
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -217,24 +382,60 @@
 }
 
 .task-btn:hover {
-  border-color: color-mix(in oklab, var(--color-fuchsia-400) 70%, transparent);
+  border-color: color-mix(in oklab, var(--color-fuchsia-400) 75%, transparent);
   box-shadow: 0 0 14px
-    color-mix(in oklab, var(--color-fuchsia-400) 35%, transparent);
+    color-mix(in oklab, var(--color-fuchsia-400) 40%, transparent);
+  background: color-mix(in oklab, var(--color-fuchsia-500) 22%, transparent);
 }
 
 .is-done .task-btn {
-  opacity: 0.5;
+  opacity: 0.45;
+}
+
+.task-del {
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 0.375rem;
+  color: var(--color-slate-400);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity 0.15s ease,
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.dark .task-del {
+  color: var(--color-slate-500);
+}
+
+.task-row:hover .task-del {
+  opacity: 1;
+}
+
+.task-del:hover {
+  background: color-mix(in oklab, var(--color-rose-500) 14%, transparent);
+  color: var(--color-rose-600);
+}
+
+.dark .task-del:hover {
+  color: var(--color-rose-400);
 }
 
 .task-add {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  border-radius: 0.75rem;
+  border-radius: 0.6rem;
   border: 1px dashed color-mix(in oklab, var(--color-cyan-500) 45%, transparent);
   background: transparent;
   color: var(--color-cyan-700);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   padding: 0.5rem 0.75rem;
@@ -256,6 +457,26 @@
     color-mix(in oklab, var(--color-cyan-400) 25%, transparent);
 }
 
+/* ── Progreso (barra) ────────────────────────────────────────────── */
+.progress-track {
+  background: color-mix(in oklab, var(--color-slate-400) 22%, transparent);
+}
+
+.dark .progress-track {
+  background: color-mix(in oklab, var(--color-slate-600) 35%, transparent);
+}
+
+.progress-fill {
+  background: linear-gradient(
+    90deg,
+    var(--color-cyan-400),
+    var(--color-fuchsia-400)
+  );
+  box-shadow: 0 0 12px
+    color-mix(in oklab, var(--color-cyan-400) 50%, transparent);
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 /* ── Animación de entrada ────────────────────────────────────────── */
 @keyframes fade-up {
   from {
@@ -272,8 +493,26 @@
   animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-blink {
+  animation: blink 1.1s step-end infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-up {
+    animation: none;
+  }
+  .animate-blink {
     animation: none;
   }
 }

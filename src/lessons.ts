@@ -33,6 +33,27 @@ function useSaveLessons(lessons: LessonTask[]): void {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(lessons));
 }
 
+function useUpdateProgress(lessons: LessonTask[]): void {
+  const total = lessons.length;
+  const done = lessons.filter((lesson) => lesson.done).length;
+
+  const text = document.getElementById("lesson-progress-text");
+  if (text) {
+    text.textContent = `${done} / ${total}`;
+  }
+
+  const bar = document.getElementById("lesson-progress-bar");
+  if (bar) {
+    const percent = total === 0 ? 0 : Math.round((done / total) * 100);
+    bar.style.width = `${percent}%`;
+  }
+
+  const count = document.getElementById("module-lesson-count");
+  if (count) {
+    count.textContent = `${total} ${total === 1 ? "lección" : "lecciones"}`;
+  }
+}
+
 export function useInitLessonTasks(): void {
   const list = document.getElementById("lesson-tasks");
   const addButton = document.getElementById("add-lesson");
@@ -62,6 +83,7 @@ export function useInitLessonTasks(): void {
       lesson.done = checkbox.checked;
       li.classList.toggle("is-done", lesson.done);
       useSaveLessons(lessons);
+      useUpdateProgress(lessons);
       Logger(
         lesson.done
           ? `✅ ${lesson.title} completada`
@@ -73,6 +95,7 @@ export function useInitLessonTasks(): void {
     title.className = "task-title";
     title.contentEditable = "true";
     title.setAttribute("role", "textbox");
+    title.setAttribute("aria-label", "Nombre de la lección");
     title.textContent = lesson.title;
     title.addEventListener("input", () => {
       lesson.title = title.textContent?.trim() ?? "";
@@ -88,10 +111,24 @@ export function useInitLessonTasks(): void {
       checkbox.checked = true;
       li.classList.add("is-done");
       useSaveLessons(lessons);
+      useUpdateProgress(lessons);
       Logger(`✅ ${lesson.title} completada`);
     });
 
-    li.append(checkbox, title, button);
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "task-del";
+    remove.setAttribute("aria-label", "Eliminar lección");
+    remove.textContent = "×";
+    remove.addEventListener("click", () => {
+      lessons = lessons.filter((item) => item.id !== lesson.id);
+      useSaveLessons(lessons);
+      useUpdateProgress(lessons);
+      useRender();
+      Logger(`🗑️ ${lesson.title} eliminada`);
+    });
+
+    li.append(checkbox, title, button, remove);
     return li;
   }
 
@@ -110,6 +147,7 @@ export function useInitLessonTasks(): void {
     });
     useSaveLessons(lessons);
     useRender();
+    useUpdateProgress(lessons);
 
     const title =
       listEl.lastElementChild?.querySelector<HTMLElement>(".task-title");
@@ -124,4 +162,5 @@ export function useInitLessonTasks(): void {
   });
 
   useRender();
+  useUpdateProgress(lessons);
 }

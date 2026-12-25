@@ -11,3 +11,5 @@ export const primitivos: Primitivos = {
 };
 
 export const isSuperman = true;
+
+// Uniones y valores opcionales:
