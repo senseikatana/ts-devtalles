@@ -1,3 +1,1 @@
-export let HeroName = "Superman";
-
-HeroName = 10;
+export let heroName: string = "Batman";
