@@ -62,6 +62,26 @@
     background-clip: padding-box;
     border: 2px solid transparent;
   }
+
+  /* Anillo de foco visible y consistente (accesibilidad) */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  summary:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-cyan-500);
+    outline-offset: 2px;
+  }
+
+  html.dark a:focus-visible,
+  html.dark button:focus-visible,
+  html.dark input:focus-visible,
+  html.dark summary:focus-visible,
+  html.dark select:focus-visible,
+  html.dark textarea:focus-visible {
+    outline-color: var(--color-cyan-300);
+  }
 }
 
 /* ── Fondo: rejilla neón ─────────────────────────────────────────── */
@@ -250,40 +270,27 @@
   flex-shrink: 0;
 }
 
-/* ── Resaltado de sintaxis del código dinámico ───────────────────── */
+/* ── Resaltado de sintaxis del código dinámico ─────────────────────
+   La tarjeta de código (#lesson-code) siempre usa fondo oscuro
+   (bg-slate-900), por lo que los tokens usan una paleta clara fija,
+   independiente del tema activo. */
 .tok-comment {
-  color: var(--color-slate-500);
+  color: var(--color-slate-400);
 }
 
 .tok-string {
-  color: var(--color-emerald-500);
-}
-
-.tok-keyword {
-  color: var(--color-cyan-600);
-}
-
-.tok-type {
-  color: var(--color-fuchsia-600);
-}
-
-.tok-number {
-  color: var(--color-amber-600);
-}
-
-.dark .tok-string {
   color: var(--color-emerald-300);
 }
 
-.dark .tok-keyword {
+.tok-keyword {
   color: var(--color-cyan-300);
 }
 
-.dark .tok-type {
+.tok-type {
   color: var(--color-fuchsia-300);
 }
 
-.dark .tok-number {
+.tok-number {
   color: var(--color-amber-300);
 }
 
@@ -336,6 +343,10 @@
   flex-shrink: 0;
   accent-color: var(--color-fuchsia-500);
   cursor: pointer;
+}
+
+.dark .task-check {
+  accent-color: var(--color-fuchsia-400);
 }
 
 .task-title {
@@ -526,5 +537,12 @@
   }
   .animate-blink {
     animation: none;
+  }
+}
+
+/* En pantallas táctiles (sin hover) el botón de eliminar siempre es visible */
+@media (hover: none) {
+  .task-del {
+    opacity: 1;
   }
 }
