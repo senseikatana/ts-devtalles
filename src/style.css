@@ -8,6 +8,18 @@
   --font-mono:
     "Red Hat Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-display: "Red Hat Mono", ui-monospace, monospace;
+
+  /* Escala tipográfica fluida — adaptativa a la resolución con clamp() */
+  --text-xs: clamp(0.6875rem, 0.65rem + 0.2vw, 0.75rem);
+  --text-sm: clamp(0.8125rem, 0.77rem + 0.25vw, 0.9375rem);
+  --text-base: clamp(0.9375rem, 0.875rem + 0.4vw, 1.125rem);
+  --text-lg: clamp(1.0625rem, 0.95rem + 0.6vw, 1.375rem);
+  --text-xl: clamp(1.125rem, 1rem + 0.8vw, 1.5rem);
+  --text-2xl: clamp(1.25rem, 1.1rem + 1vw, 1.75rem);
+  --text-3xl: clamp(1.5rem, 1.25rem + 1.6vw, 2.25rem);
+  --text-4xl: clamp(1.75rem, 1.4rem + 2.2vw, 3rem);
+  --text-5xl: clamp(2rem, 1.5rem + 3vw, 3.75rem);
+  --text-6xl: clamp(2.5rem, 1.75rem + 4.5vw, 5.25rem);
 }
 
 @layer base {
