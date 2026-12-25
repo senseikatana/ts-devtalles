@@ -1,1 +1,1 @@
-export const heroName: string = "Batman";
+export const HERONAME = "Batman";
