@@ -33,45 +33,26 @@ export class LoggerService {
   }
 
   /**
-   * Registra `data` en consola con un `contenido` opcional y el método nativo
-   * indicado en `consoleType`.
+   * Registra `data` en consola usando el método nativo indicado en `consoleType`.
+   * Si `data` es un string, se le aplica el prefijo de contexto.
    */
-  useLog(
-    data: unknown,
-    contenido = "",
-    consoleType: ConsoleType = "log",
-  ): void {
+  useLog(data: unknown, consoleType: ConsoleType = "log"): void {
     if (consoleType === "clear") {
       console.clear();
       return;
     }
 
     if (consoleType === "table") {
-      if (contenido) {
-        console.log(this.useFormat(contenido));
-      }
       console.table(data);
       return;
     }
 
-    const message = this.useFormat(
-      contenido || (typeof data === "string" ? data : ""),
-    );
-
-    if (contenido) {
-      console[consoleType](message, data);
-      return;
-    }
-
-    console[consoleType](message);
+    const output = typeof data === "string" ? this.useFormat(data) : data;
+    console[consoleType](output);
   }
 }
 
-/** Logger - envuelve LoggerService con la firma `Logger(data, contenido, consoleType)`. */
-export function Logger(
-  data: unknown,
-  contenido = "",
-  consoleType: ConsoleType = "log",
-): void {
-  LoggerService.getInstance().useLog(data, contenido, consoleType);
+/** Logger - envuelve LoggerService con la firma `Logger(data, consoleType)`. */
+export function Logger(data: unknown, consoleType: ConsoleType = "log"): void {
+  LoggerService.getInstance().useLog(data, consoleType);
 }

@@ -1,4 +1,4 @@
-import inferenciaSource from "./03-tipos-basicos/01-inferencia.ts?raw";
+import inferenciaSource from "./01-tipos/01-inferencia.ts?raw";
 
 export interface CourseLesson {
   id: string;

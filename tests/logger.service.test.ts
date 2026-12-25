@@ -30,7 +30,7 @@ describe("Logger (Singleton + ConsoleType)", () => {
     expect(LoggerService.getInstance()).toBe(LoggerService.getInstance());
   });
 
-  test("Logger con mensaje usa console.log y aplica el contexto", () => {
+  test("Logger con string aplica el contexto y usa console.log", () => {
     LoggerService.getInstance().useSetContext("ts-devtalles");
 
     Logger("🚀 Curso iniciado");
@@ -38,31 +38,39 @@ describe("Logger (Singleton + ConsoleType)", () => {
     expect(logSpy).toHaveBeenCalledWith("[ts-devtalles] 🚀 Curso iniciado");
   });
 
-  test("Logger con data y contenido adjunta el dato", () => {
-    Logger({ heroName: "Batman" }, "🦸 Hero");
+  test("Logger con objeto registra el dato tal cual", () => {
+    const data = { heroName: "Batman" };
 
-    expect(logSpy).toHaveBeenCalledWith("🦸 Hero", { heroName: "Batman" });
+    Logger(data);
+
+    expect(logSpy).toHaveBeenCalledWith(data);
   });
 
   test("Logger con ConsoleType error usa console.error", () => {
-    Logger("boom", "❌ Error", "error");
+    Logger("❌ Error", "error");
 
-    expect(errorSpy).toHaveBeenCalledWith("❌ Error", "boom");
+    expect(errorSpy).toHaveBeenCalledWith("❌ Error");
+  });
+
+  test("Logger con ConsoleType info usa console.info", () => {
+    Logger("ℹ️ Info", "info");
+
+    expect(infoSpy).toHaveBeenCalledWith("ℹ️ Info");
   });
 
   test("Logger con ConsoleType table usa console.table", () => {
     const rows = [{ id: 1 }];
 
-    Logger(rows, "📖 Tabla", "table");
+    Logger(rows, "table");
 
-    expect(logSpy).toHaveBeenCalledWith("📖 Tabla");
     expect(tableSpy).toHaveBeenCalledWith(rows);
+    expect(logSpy).not.toHaveBeenCalled();
   });
 
   test("Logger con ConsoleType clear llama a console.clear", () => {
     const clearSpy = spyOn(console, "clear").mockImplementation(() => {});
 
-    Logger(undefined, "", "clear");
+    Logger(undefined, "clear");
 
     expect(clearSpy).toHaveBeenCalled();
     clearSpy.mockRestore();

@@ -6,10 +6,10 @@ export * from "./core/logger.service.ts";
 export * from "./course.ts";
 export * from "./render-course.ts";
 export * from "./theme.ts";
-export * from "./03-tipos-basicos/01-inferencia.ts";
+export * from "./01-tipos/02-primitivos.ts";
 
 // ── Bootstrap de la aplicación ───────────────────────────────────────
-import { heroName } from "./03-tipos-basicos/01-inferencia.ts";
+import { primitivos } from "./01-tipos/02-primitivos.ts";
 import { Logger, LoggerService } from "./core/logger.service.ts";
 import { useRenderCourse } from "./render-course.ts";
 import { useThemeToggle } from "./theme.ts";
@@ -19,6 +19,6 @@ LoggerService.getInstance().useSetContext("ts-devtalles");
 useThemeToggle();
 useRenderCourse();
 
-Logger("🚀 Iniciando el curso de TypeScript en DevTalles");
-Logger("📚 Sección 3 - Tipos Básicos");
-Logger(`Hero Name: ${heroName}`, `HeroName: ${heroName}`);
+Logger("src/01-tipos/02-primitivos.ts", "log");
+
+Logger(primitivos);
