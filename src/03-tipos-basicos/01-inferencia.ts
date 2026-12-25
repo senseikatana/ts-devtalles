@@ -1,4 +1,1 @@
-const heroName: string = 'Batman'
-
-
-console.log(heroName)
+export const heroName: string = "Batman";
