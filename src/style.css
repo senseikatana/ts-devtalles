@@ -4,10 +4,10 @@
 
 @theme {
   --font-sans:
-    "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    "Red Hat Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-mono:
-    "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --font-display: "Space Mono", "IBM Plex Mono", ui-monospace, monospace;
+    "Red Hat Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-display: "Red Hat Mono", ui-monospace, monospace;
 }
 
 @layer base {
