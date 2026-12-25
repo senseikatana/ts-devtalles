@@ -1,0 +1,21 @@
+{
+  "name": "ts-devtalles",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "bun run dev",
+    "build": "bun run build",
+    "preview": "vite preview",
+    "test": "bun run test"
+  },
+  "devDependencies": {
+    "@vitejs/devtools": "^0.9.2",
+    "@vitejs/devtools-rolldown": "^0.9.2",
+    "@vitejs/devtools-vite": "^0.9.2",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.6"
+  },
+  "author": "senseikatana - Sergio Jurado",
+  "description": "Proyecto ts-devtalles"
+}

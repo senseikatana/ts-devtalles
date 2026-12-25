@@ -1,0 +1,59 @@
+# Dependencias
+node_modules/
+.pnpm-store/
+.yarn/
+bun.lockb
+
+# Carpetas y archivos ocultos del sistema
+.*
+!.gitignore
+!.env.example
+!.prettierrc
+!.eslintrc.json
+
+# Compilaciones y logs
+dist/
+build/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+bun-debug.log*
+
+# Archivos de entorno
+.env
+.env.local
+.env.*.local
+
+# Cache
+.cache/
+.parcel-cache/
+.next/
+.nuxt/
+.output/
+coverage/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# AI / Agentes de código
+.atl/
+.opencode/
+.cursor/
+.copilot/
+.aider/
+.cline/
+.continue/
+.codeium/
+.agents/
+codegraph/
+.github/
+
+# OS
+.DS_Store
+Thumbs.db
+
