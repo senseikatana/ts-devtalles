@@ -1,6 +1,5 @@
 {
   "name": "ts-devtalles",
-  "private": true,
   "version": "0.1.1",
   "type": "module",
   "scripts": {
@@ -21,7 +20,7 @@
     "vite": "^8.4.6"
   },
   "author": "senseikatana - Sergio Jurado",
-  "description": "Proyecto ts-devtalles",
+  "description": "Curso de Typescript: guía practica en Devtalles",
   "lint-staged": {
     "*.{js,jsx,ts,tsx,mjs,cjs,json,jsonc,md,yml,yaml,css,scss,html}": [
       "prettier --write"
