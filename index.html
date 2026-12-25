@@ -242,35 +242,13 @@
                 <div
                   class="border-t border-cyan-400/20 px-5 py-5 dark:border-cyan-400/20"
                 >
-                  <ol class="space-y-2">
-                    <li>
-                      <a
-                        href="#leccion-inferencia"
-                        class="flex items-center justify-between gap-3 rounded border border-cyan-400/20 bg-white px-4 py-3 text-sm transition hover:border-cyan-400/60 hover:bg-cyan-400/10 dark:border-cyan-400/20 dark:bg-slate-900/40 dark:hover:border-cyan-400/60 dark:hover:bg-cyan-400/10"
-                      >
-                        <span class="flex items-center gap-3">
-                          <span
-                            id="lesson-link-number"
-                            class="font-mono text-xs text-slate-400 dark:text-slate-500"
-                            >01</span
-                          >
-                          <span
-                            id="lesson-link-title"
-                            class="font-medium text-slate-700 dark:text-slate-200"
-                            >Inferencia de tipos</span
-                          >
-                        </span>
-                        <span
-                          class="inline-flex items-center gap-1.5 text-xs text-emerald-500 dark:text-emerald-400"
-                        >
-                          <span
-                            class="h-1.5 w-1.5 rounded-full bg-emerald-400"
-                          ></span>
-                          <span id="lesson-status">En curso</span>
-                        </span>
-                      </a>
-                    </li>
-                  </ol>
+                  <ol id="lesson-tasks" class="space-y-2.5"></ol>
+
+                  <div class="mt-3">
+                    <button id="add-lesson" type="button" class="task-add">
+                      <span aria-hidden="true">+</span> Agregar lección
+                    </button>
+                  </div>
 
                   <!-- Tarjeta de código -->
                   <div

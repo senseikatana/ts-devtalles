@@ -1,10 +1,4 @@
-import { LESSONS, type CourseLesson } from "./course.ts";
-
-const STATUS_LABEL: Record<CourseLesson["status"], string> = {
-  "en-curso": "En curso",
-  completa: "Completa",
-  pendiente: "Pendiente",
-};
+import { LESSONS } from "./course.ts";
 
 function useEscapeHtml(text: string): string {
   return text
@@ -54,9 +48,6 @@ export function useRenderCourse(): void {
     return;
   }
 
-  useSetText("lesson-link-number", lesson.number);
-  useSetText("lesson-link-title", lesson.title);
-  useSetText("lesson-status", STATUS_LABEL[lesson.status]);
   useSetText("lesson-filename", lesson.filename);
 
   const code = document.getElementById("lesson-code");

@@ -5,12 +5,14 @@ import "./style.css";
 export * from "./01-tipos/02-primitivos.ts";
 export * from "./core/logger.service.ts";
 export * from "./course.ts";
+export * from "./lessons.ts";
 export * from "./render-course.ts";
 export * from "./theme.ts";
 
 // ── Bootstrap de la aplicación ───────────────────────────────────────
 import { primitivos } from "./01-tipos/02-primitivos.ts";
 import { Logger, LoggerService } from "./core/logger.service.ts";
+import { useInitLessonTasks } from "./lessons.ts";
 import { useRenderCourse } from "./render-course.ts";
 import { useThemeToggle } from "./theme.ts";
 
@@ -18,6 +20,7 @@ LoggerService.getInstance().useSetContext("ts-devtalles");
 
 useThemeToggle();
 useRenderCourse();
+useInitLessonTasks();
 
 Logger(
   {
