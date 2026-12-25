@@ -3,19 +3,21 @@
   "version": "0.1.1",
   "type": "module",
   "scripts": {
-    "dev": "bun run dev",
-    "build": "bun run build",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "bun run test",
+    "test": "bun test --pass-with-no-tests",
     "prepare": "husky"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
     "@vitejs/devtools": "^0.9.2",
     "@vitejs/devtools-rolldown": "^0.9.2",
     "@vitejs/devtools-vite": "^0.9.2",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.1",
     "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
     "typescript": "~7.1.2",
     "vite": "^8.4.6"
   },
